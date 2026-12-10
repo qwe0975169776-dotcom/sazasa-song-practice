@@ -128,6 +128,20 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .lb.on{background:rgba(127,29,29,.2)}
 .lb.done{background:rgba(75,99,82,.25)}
 .lyr.rhy.nolb .lb{display:none}
+.lcol{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lyr.m2{margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule2);align-items:flex-end}
+.m2tag{align-self:center;flex:none;font:700 13px var(--f-ui);color:var(--c1);background:var(--sub);border-radius:6px;padding:2px 7px;margin-right:6px}
+.mk{display:none;flex:none;margin-left:auto;gap:8px}
+body.chk .line.rv .mk{display:flex}
+.mk button{width:46px;height:46px;border-radius:50%;border:2px solid var(--rule2);background:var(--card);font-size:22px;font-weight:700;line-height:1;color:var(--muted)}
+.line[data-mk="1"] .mk .ok{background:#4B6352;border-color:#4B6352;color:#fff}
+.line[data-mk="-1"] .mk .no{background:#B3261E;border-color:#B3261E;color:#fff}
+body.chk .line.rv .ch.hd .h,body.chk .line.rv .ch.hd .zy{color:var(--ink)!important}
+body.chk .line[data-mk="-1"]{background:#FBEAE8}
+body.chk .line[data-mk="1"]{background:#EEF3EE}
+.sum{position:fixed;left:8px;right:8px;bottom:8px;z-index:8;max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--rule2);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.28);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sum[hidden]{display:none}
+.sumT{font-weight:700;font-size:16px}.sumH{font-size:13px;color:var(--muted)}.sumB{display:flex;flex-wrap:wrap;gap:8px}
 </style></head>
 <body>
 <div class="wrap">
@@ -144,6 +158,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
       <button class="btn" id="loop" aria-pressed="false">🔁 循環</button>
       <button class="btn" id="abBtn" aria-pressed="false">A-B 反覆</button>
       <button class="btn" id="hideBtn" aria-pressed="false">背唱：關</button>
+      <button class="btn" id="chkBtn" aria-pressed="false">✅ 自測</button>
       <button class="btn" id="ciBtn" aria-pressed="true">🥁 預備拍</button>
       <button class="btn" id="rhyBtn" aria-pressed="true">🎼 節奏格</button>
       <button class="btn" id="metBtn" aria-pressed="false">🔔 節拍聲</button>
@@ -170,11 +185,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 
 <div class="cue" id="cue" hidden><div class="cueN" id="cueN">4</div><div class="cueT"><small id="cueS"></small><span id="cueL"></span></div></div>
+<div class="sum" id="sum" hidden><div class="sumT" id="sumT"></div><div class="sumH" id="sumH"></div><div class="sumB" id="sumB"></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <div class="logBg" id="logBg" hidden><div class="logBox" role="dialog" aria-label="更新日誌">
 <div id="pwView"><h2>更新日誌</h2><p style="color:var(--muted)">請輸入密碼</p><input id="pwIn" type="password" inputmode="numeric" autocomplete="off" aria-label="密碼"><div id="pwErr" style="color:#d33;font-size:14px;min-height:20px;margin-top:6px"></div><button class="btn" id="pwOk">確定</button></div>
 <div id="logView" hidden><h2>更新日誌</h2>
+<div style="border:1px solid var(--rule2);border-radius:12px;padding:10px 12px;margin:6px 0 12px"><b>旋律二歌詞（老師用）</b>
+<p style="margin:6px 0;color:var(--muted);font-size:13px">共 8 行，每行是一句、7 個字，只打中文字（注音會自動補）。前 4 行是「D 段」，後 4 行是「D 段（尾）」；先不放的句子打 ○○○○○○○。</p>
+<textarea id="m2Box" rows="9" style="width:100%;font:16px var(--f-lyric);box-sizing:border-box"></textarea>
+<div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="m2Save">儲存並套用</button><button class="btn" id="m2Clear">清除</button></div>
+<p style="margin:6px 0 0;color:var(--muted);font-size:13px">這裡存的只在這台裝置有效。要讓學生也看到，請把同樣的 8 行貼到 GitHub 的 melody2.txt。</p></div>
+<h3>12/09</h3><ul><li>「D 段」和「D 段（尾）」每句下面新增「旋律二」那一行，跟著第二部的節奏亮起來</li><li>新增「✅ 自測」：把歌詞蓋住唱，每句唱完歌詞會自動翻開讓你對答案，自己按 ✓（唱對）或 ✗（唱錯）</li><li>整首唱完會顯示 ✓ ✗ 統計，可以一鍵「加練 ✗ 的句子」，一句一句再唱</li></ul>
 <h3>11/26</h3><ul><li>新增「🎼 節奏格」：每個字放在它那一拍下面，上方標 1 2 3 4（唱到哪拍哪格就亮），後半拍的字上方有「＆」，沒有字的拍就是休息</li><li>每個字下面有「長度條」，唱到時會慢慢填滿，長音的條子比較長</li><li>上方新增「🔔 節拍聲」按鈕（原本在音軌設定裡），節拍聲音量可調</li></ul>
 <h3>11/23</h3><ul><li>新增歌曲「發聲練習」（約 3 分鐘、速度 92，固定唱名注音、人聲示範＋鋼琴伴奏）</li><li>上方可切換歌曲；版面改成混音台式：每個音軌有靜音和音量</li><li>拿掉段落按鈕（全曲、前奏、主歌、副歌…）、主題切換、修改注音、以及較少用的開關（預備拍、自動捲動、空拍提醒、節奏間距改為固定開啟）</li><li>所有音檔改成 128 kbps，載入更快</li><li>新增小節／拍數顯示燈</li><li>加回「🥁 預備拍」開關：按播放或從頭時，先響 4 聲並顯示 4321 倒數再開始（兩首歌都適用）</li><li>修正手牽手旋律一、旋律二讀到的音檔對調</li><li>頁尾加上製作者署名</li></ul>
 <h3>11/22</h3><ul><li>修正旋律一、旋律二讀到的音檔對調的問題</li></ul>
@@ -199,7 +221,7 @@ const SONGS = {
 const $ = id => document.getElementById(id);
 const lb = (arr, t) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m][0] < t) lo = m + 1; else hi = m; } return lo; };
 const store = {get(k,d){try{const v=localStorage.getItem('hqh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem('hqh_'+k,JSON.stringify(v))}catch(e){}}};
-const opt = Object.assign({speed:100,size:52,rsize:0,hideLv:0,loop:false,ball:true,met:false,metVol:70,rhy:true,ci:true,song:'hqh',mix:{},fold:false}, store.get('opt2',{}));
+const opt = Object.assign({speed:100,size:52,rsize:0,hideLv:0,chk:false,loop:false,ball:true,met:false,metVol:70,rhy:true,ci:true,song:'hqh',mix:{},fold:false}, store.get('opt2',{}));
 opt.speed = Math.min(100, Math.max(80, +opt.speed || 100)); if (!SONGS[opt.song]) opt.song = 'hqh';
 const saveOpt = () => store.set('opt2', opt);
 const fmtT = s => { s = Math.max(0, s); return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
@@ -282,6 +304,7 @@ function autoSize(){
 function applySize(){ const s = curSize(); document.documentElement.style.setProperty('--lyric', s + 'px'); $('size').value = s; $('sizeV').textContent = s; }
 let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (opt.rhy && !opt.rsize) applySize(); }, 150); });
 function buildSheet(){
+  buildM2();
   const m = $('sheet'); m.innerHTML = ''; chEls.length = lineEls.length = secEls.length = lbEls.length = 0; Object.keys(bcMap).forEach(k => delete bcMap[k]); rhyEls = []; rhyBeat = -1; rhyLb = null;
   S.sections.forEach((sec, si) => {
     const d = document.createElement('section'); d.className = 'sec'; d.innerHTML = '<h2>' + sec.name + '</h2>';
@@ -305,12 +328,16 @@ function buildSheet(){
         if (k < L.b) { const nx = S.chars[k+1][2], bi = Math.max(0, Math.min(S.beats.length - 2, lb(beatArr, c[2] + 0.0001) - 1)); e.style.setProperty('--g', ((nx - c[2]) / (S.beats[bi+1] - S.beats[bi]) * (c[1] ? 1 : 0.35)).toFixed(3)); }
         w.appendChild(e);
       }
-      l.onclick = ev => { if (!ev.target.closest('.lp') && !ev.target.closest('.ch')) startFrom(L.t0, li); };
-      l.appendChild(w); d.appendChild(l); lineEls[li] = l;
+      l.onclick = ev => { if (!ev.target.closest('.lp') && !ev.target.closest('.ch') && !ev.target.closest('.mk')) startFrom(L.t0, li); };
+      if (M2[li]) { const col = document.createElement('div'); col.className = 'lcol'; col.appendChild(w); col.appendChild(makeM2Row(li)); l.appendChild(col); } else l.appendChild(w);
+      const mk = document.createElement('span'); mk.className = 'mk';
+      mk.innerHTML = '<button class="ok" aria-label="這句我唱對了">✓</button><button class="no" aria-label="這句我唱錯了">✗</button>';
+      mk.onclick = ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (b) setMk(li, b.classList.contains('ok') ? 1 : -1); };
+      l.appendChild(mk); d.appendChild(l); lineEls[li] = l;
     });
     m.appendChild(d); secEls[si] = d;
   });
-  applySize(); applyHide();
+  applySize(); applyHide(); refreshCk();
 }
 function buildChips(){
   const c = $('chips'); c.innerHTML = '';
@@ -380,7 +407,7 @@ function startAt(origin, countIn){
   for (let k = 0; k < ci; k++) click(T.startCtx - (ci - k) * bl, k === 0);
   const blSong = bl * r, li0 = S.lines.findIndex(L => L.t1 > origin + 0.05);
   T.ciCue = ci ? {t: origin, li: li0, ticks: [4,3,2,1].map(k => origin - k * blSong), ci: true} : null;
-  T.origin = origin; T.bi = lb(beatArr, origin - 0.005); T.seekDone = false; T.loadMsg = false;
+  T.origin = origin; T.bi = lb(beatArr, origin - 0.005); T.seekDone = false; T.loadMsg = false; ckStart(origin);
   if (els().every(m => m.el.readyState >= 1)) { try { els().forEach(m => m.el.currentTime = origin); T.seekDone = true; } catch(e){} }
   T.playing = true; setPlayBtn();
   clearInterval(T.timer); T.timer = setInterval(tick, 25); tick();
@@ -398,7 +425,7 @@ function tick(){
   const sn = songNow(), mt = masterEl(), nowMs = performance.now();
   if (!T.lastSync || nowMs - T.lastSync > 1500) E.forEach(m => { const e = m.el; if (e !== mt && !e.error && !e.paused && !e.seeking && Math.abs(e.currentTime - mt.currentTime) > 0.22) { try { e.currentTime = mt.currentTime; T.lastSync = nowMs; } catch(err){} } });
   runBeats(sn, r);
-  if (sn >= T.to || mt.ended) { if (opt.loop || T.ab) startAt(T.from, false); else stop(true); }
+  if (sn >= T.to || mt.ended) { if (opt.loop || T.ab) startAt(T.from, false); else { stop(true); onEnd(); } }
 }
 function runBeats(sn, r){
   const lim = Math.min(sn + 0.3 * r, T.to);
@@ -407,7 +434,7 @@ function runBeats(sn, r){
 function pause(){ if (!T.playing) return; T.pos = Math.max(T.from, songNow()); T.playing = false; clearInterval(T.timer); silence(true); setPlayBtn(); }
 function stop(toStart){ T.playing = false; clearInterval(T.timer); if (ctx) silence(true); T.pos = toStart ? T.from : T.pos; if (T.once) { const p = T.pos; wholeSong(); T.pos = p; } setPlayBtn(); paint(T.pos, true); }
 function wholeSong(){ clearAB(); T.from = 0; T.to = S.total + 0.5; T.label = '全曲'; T.chipKey = ''; T.once = false; markChips(); updateWhere(); }
-function playOnce(a, b, label){ clearAB(); T.from = a; T.to = b; T.label = label; T.pos = a; T.chipKey = ''; T.once = true; markChips(); updateWhere(); startAt(a, false); }
+function playOnce(a, b, label, ci){ clearAB(); T.from = a; T.to = b; T.label = label; T.pos = a; T.chipKey = ''; T.once = true; markChips(); updateWhere(); startAt(a, !!ci); }
 function playRange(a, b, label, key){ clearAB(); T.once = false; T.from = a; T.to = b; T.label = label; T.pos = a; T.chipKey = key; markChips(); updateWhere(); startAt(a, opt.ci); }
 function setPlayBtn(){ if (!T.playing) paintCue(0); $('play').textContent = T.playing ? '❚❚ 暫停' : '▶ 播放'; }
 function markChips(){ document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.r === T.chipKey))); }
@@ -439,7 +466,7 @@ function paint(t, force){
   }
   const si = S.sections.findIndex(s => t >= s.t0 && t < s.t1);
   if (si !== lastSec) { secEls.forEach(e => e.classList.remove('cur')); if (si >= 0) secEls[si].classList.add('cur'); lastSec = si; }
-  paintCue(t); paintMon(t); paintRhy(t, lit);
+  paintCue(t); paintMon(t); paintRhy(t, lit); if (opt.chk) ckReveal(t); paintM2(t);
   if (!seeking) $('seek').value = Math.round(Math.max(0, t) / S.total * 1000);
   $('tNow').textContent = fmtT(t);
 }
@@ -532,9 +559,110 @@ const HL = ['背唱：關', '背唱：首字', '背唱：前半', '背唱：全�
 function applyHide(){
   const lv = opt.hideLv;
   S.lines.forEach(L => { const n = L.b - L.a + 1; for (let k = L.a; k <= L.b; k++) { const i = k - L.a; chEls[k].classList.toggle('hd', lv === 3 || (lv === 1 && i > 0) || (lv === 2 && i >= Math.ceil(n / 2))); } });
+  Object.keys(M2).forEach(li => { const row = M2[li], n = row.length; row.forEach((c, i) => { if (c.el) c.el.classList.toggle('hd', lv === 3 || (lv === 1 && i > 0) || (lv === 2 && i >= Math.ceil(n / 2))); }); });
   $('hideBtn').textContent = HL[lv]; $('hideBtn').setAttribute('aria-pressed', String(lv > 0));
 }
 $('hideBtn').onclick = () => { opt.hideLv = (opt.hideLv + 1) % 4; saveOpt(); applyHide(); toast(['歌詞全部顯示', '只顯示每句第一個字', '只顯示每句前半', '歌詞全部隱藏（點字可偷看）'][opt.hideLv]); };
+/* ---------- 旋律二（第二部）：歌詞由 melody2.txt 讀取，節奏來自總譜 ---------- */
+const M2PLAN = {hqh: [{sec:'D 段', bars:[59,61,63,65], ends:[7,7,7,6]}, {sec:'D 段（尾）', bars:[75,77,79,81], ends:[7,7,7,11]}]};
+const M2OFF = [0, .5, 1, 1.5, 2, 3, 3.5];
+let M2TXT = '', M2 = {}, m2All = [];
+const beatT = x => { const b = S.beats; const i = Math.max(0, Math.min(b.length - 2, Math.floor(x))); return b[i] + (b[i+1] - b[i]) * (x - i); };
+const parseM2 = txt => txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => [...l.replace(/\s+/g, '')]).map(a => a.every(c => c === '○' || c === '〇') ? null : a);
+function buildM2(){
+  M2 = {}; m2All = [];
+  const plan = M2PLAN[opt.song]; if (!plan) return;
+  const rows = parseM2(M2TXT); if (!rows.some(Boolean)) return;
+  const dict = {}; S.chars.forEach(c => { if (c[1] && /^[一-鿿]/.test(c[0]) && !dict[c[0]]) dict[c[0]] = c[1]; });
+  let p = 0;
+  plan.forEach(pl => {
+    const sec = S.sections.find(x => x.name === pl.sec);
+    pl.bars.forEach((bn, k) => {
+      const row = rows[p++]; const li = sec && sec.lines[k]; if (!row || li == null) return;
+      const b0 = S.bars[bn - 1];
+      M2[li] = row.slice(0, 7).map((c, n) => ({c, zy: dict[c] || '', t0: beatT(b0 + M2OFF[n]), t1: beatT(b0 + (n < 6 ? M2OFF[n + 1] : pl.ends[k])), end: S.lines[li].t1 + 0.5, li}));
+    });
+  });
+}
+function makeM2Row(li){
+  const w = document.createElement('div'); w.className = 'lyr m2';
+  const tag = document.createElement('span'); tag.className = 'm2tag'; tag.textContent = '旋律二'; w.appendChild(tag);
+  M2[li].forEach(c => {
+    const e = document.createElement('span'); e.className = 'ch'; e.innerHTML = '<span class="h">' + c.c + '</span>' + zyHTML(c.zy);
+    e.onclick = () => { if (e.classList.contains('hd')) { e.classList.add('peek'); clearTimeout(peekTimer); peekTimer = setTimeout(() => e.classList.remove('peek'), 1500); } startFrom(c.t0, li); };
+    c.el = e; c.on = c.dn = false; m2All.push(c); w.appendChild(e);
+  });
+  return w;
+}
+function paintM2(t){
+  m2All.forEach(c => {
+    const on = t >= c.t0 && t < c.t1, dn = t >= c.t1 && t < c.end;
+    if (c.on !== on) { c.on = on; c.el.classList.toggle('on', on); }
+    if (c.dn !== dn) { c.dn = dn; c.el.classList.toggle('done', dn); }
+  });
+}
+function applyM2(){ const t = songNow(); lastK = -2; lastLine = -1; buildSheet(); paint(t, true); }
+async function loadM2(){
+  let t = store.get('m2txt', '');
+  if (!t) { try { const r = await fetch('melody2.txt', {cache: 'no-cache'}); if (r.ok) t = await r.text(); } catch(e){} }
+  M2TXT = t || ''; if (parseM2(M2TXT).some(Boolean)) applyM2();
+}
+
+/* ---------- 自測：每句唱完翻開歌詞，自己按 ✓ / ✗ ---------- */
+const CKS = {};
+const ck = () => CKS[opt.song] || (CKS[opt.song] = {rv:{}, mk:{}});
+let Q = null;   /* 加練佇列 {list, cur} */
+function paintCk(li){ const e = lineEls[li]; if (!e) return; const c = ck(); e.classList.toggle('rv', !!c.rv[li]); if (c.mk[li]) e.dataset.mk = c.mk[li]; else delete e.dataset.mk; }
+function refreshCk(){ S.lines.forEach((_, li) => paintCk(li)); }
+function ckStart(origin){
+  hideSum(); const c = ck();
+  S.lines.forEach((L, li) => { if (L.t1 > origin + 0.05 && L.t0 < T.to && (c.rv[li] || c.mk[li])) { delete c.rv[li]; delete c.mk[li]; paintCk(li); } });
+}
+function ckReveal(t){
+  if (!T.playing) return; const c = ck();
+  S.lines.forEach((L, li) => { if (!c.rv[li] && L.t0 >= T.origin - 0.05 && L.t1 <= t) { c.rv[li] = 1; paintCk(li); } });
+}
+function setMk(li, v){ const c = ck(); c.mk[li] = c.mk[li] === v ? 0 : v; paintCk(li); if (!$('sum').hidden) showSum(); }
+function hideSum(){ $('sum').hidden = true; }
+function btn(txt, fn, cls){ const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = txt; b.onclick = fn; return b; }
+function showSum(){
+  const c = ck(), rv = Object.keys(c.rv).filter(k => c.rv[k]).map(Number);
+  const good = rv.filter(i => c.mk[i] === 1), bad = rv.filter(i => c.mk[i] === -1), un = rv.length - good.length - bad.length;
+  const T1 = $('sumT'), H = $('sumH'), B = $('sumB'); B.innerHTML = '';
+  if (Q) {
+    T1.textContent = '加練：' + lineText(Q.cur);
+    H.textContent = '唱完這句，按那一句右邊的 ✓ 或 ✗。' + (Q.list.length ? '還剩 ' + Q.list.length + ' 句。' : '這是最後一句。');
+    B.appendChild(btn('再唱這句', () => playOnce(S.lines[Q.cur].t0, S.lines[Q.cur].t1 + 0.15, '加練：' + lineText(Q.cur), true)));
+    B.appendChild(btn(Q.list.length ? '下一句 ▶' : '完成', nextQ, 'play'));
+    B.appendChild(btn('結束加練', () => { Q = null; showSum(); }));
+  } else {
+    T1.textContent = '這一輪：✓ ' + good.length + ' 句　✗ ' + bad.length + ' 句' + (un ? '　還沒標 ' + un + ' 句' : '');
+    H.textContent = un ? '點每一句右邊的 ✓（唱對）或 ✗（唱錯）。' : (bad.length ? '✗ 的句子可以集中加練。' : '全部都對了，可以把背唱調到更難。');
+    if (bad.length) B.appendChild(btn('加練 ✗ 的 ' + bad.length + ' 句', () => { Q = {list: bad.slice().sort((a, b) => a - b), cur: -1}; nextQ(); }, 'play'));
+    B.appendChild(btn('從頭再唱一次', () => { hideSum(); wholeSong(); T.pos = 0; startAt(0, opt.ci); }));
+    B.appendChild(btn('關閉', hideSum));
+  }
+  $('sum').hidden = false;
+}
+function nextQ(){
+  if (!Q) return;
+  if (!Q.list.length) { Q = null; showSum(); return; }
+  const li = Q.list.shift(); Q.cur = li; hideSum(); const L = S.lines[li];
+  playOnce(L.t0, L.t1 + 0.15, '加練：' + lineText(li), true);
+  lineEls[li].scrollIntoView({block:'center', behavior: reduce()});
+}
+function onEnd(){
+  if (!opt.chk) return;
+  if (Q && !(T.label || '').startsWith('加練')) Q = null;
+  const c = ck(); const n = Object.keys(c.rv).filter(k => c.rv[k]).length;
+  if (Q || n >= 2) showSum();
+}
+function applyChk(){ document.body.classList.toggle('chk', !!opt.chk); $('chkBtn').setAttribute('aria-pressed', String(!!opt.chk)); if (!opt.chk) { Q = null; hideSum(); } }
+$('chkBtn').onclick = () => {
+  opt.chk = !opt.chk; if (opt.chk && opt.hideLv === 0) { opt.hideLv = 3; applyHide(); }
+  saveOpt(); applyChk(); toast(opt.chk ? '自測：開。把歌詞蓋住唱，每句唱完會翻開，請按 ✓ 或 ✗' : '自測：關');
+};
+
 function markAB(lo, hi){ lineEls.forEach((e, i) => e && e.classList.toggle('ab', i >= lo && i <= hi)); }
 function clearAB(){ T.ab = false; abFirst = null; lineEls.forEach(e => e && e.classList.remove('ab', 'abA')); }
 function abTap(li){
@@ -615,13 +743,21 @@ document.querySelectorAll('.songs button').forEach(b => b.onclick = () => { if (
 /* changelog (password) */
 const bg = $('logBg');
 $('logBtn').onclick = () => { $('pwView').hidden = false; $('logView').hidden = true; $('pwIn').value = ''; $('pwErr').textContent = ''; bg.hidden = false; setTimeout(() => $('pwIn').focus(), 50); };
-const tryPw = () => { if ($('pwIn').value === '1234') { $('pwView').hidden = true; $('logView').hidden = false; } else { $('pwErr').textContent = '密碼不對'; $('pwIn').value = ''; } };
+const tryPw = () => { if ($('pwIn').value === '1234') { $('pwView').hidden = true; $('logView').hidden = false; $('m2Box').value = M2TXT.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#')).join('\n'); } else { $('pwErr').textContent = '密碼不對'; $('pwIn').value = ''; } };
 $('pwOk').onclick = tryPw; $('pwIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryPw(); });
+$('m2Save').onclick = () => {
+  const rows = parseM2($('m2Box').value), bad = []; rows.forEach((r, i) => { if (r && r.length !== 7) bad.push(i + 1); });
+  M2TXT = $('m2Box').value; store.set('m2txt', M2TXT); applyM2();
+  toast(bad.length ? '已套用。第 ' + bad.join('、') + ' 行不是 7 個字，請檢查' : '已套用');
+};
+$('m2Clear').onclick = () => { store.set('m2txt', ''); M2TXT = ''; $('m2Box').value = ''; applyM2(); loadM2(); toast('已清除這台裝置上的旋律二歌詞'); };
 $('logClose').onclick = () => bg.hidden = true; bg.addEventListener('click', e => { if (e.target === bg) bg.hidden = true; });
 
 document.documentElement.style.setProperty('--lyric', opt.size + 'px');
 setFold(!!opt.fold);
+applyChk();
 useSong(opt.song);
+loadM2();
 requestAnimationFrame(frame);
 }
 </script>
