@@ -129,7 +129,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .lb.done{background:rgba(75,99,82,.25)}
 .lyr.rhy.nolb .lb{display:none}
 .lcol{display:flex;flex-direction:column;gap:2px;min-width:0}
-.lyr.m2{margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule2);align-items:flex-end}
+.lyr.m2{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--rule2);align-items:flex-end}
 .m2tag{align-self:center;flex:none;font:700 13px var(--f-ui);color:var(--c1);background:var(--sub);border-radius:6px;padding:2px 7px;margin-right:6px}
 .mk{display:none;flex:none;margin-left:auto;gap:8px}
 body.chk .line.rv .mk{display:flex}
@@ -329,7 +329,7 @@ function buildSheet(){
         w.appendChild(e);
       }
       l.onclick = ev => { if (!ev.target.closest('.lp') && !ev.target.closest('.ch') && !ev.target.closest('.mk')) startFrom(L.t0, li); };
-      if (M2[li]) { const col = document.createElement('div'); col.className = 'lcol'; col.appendChild(w); col.appendChild(makeM2Row(li)); l.appendChild(col); } else l.appendChild(w);
+      if (M2[li]) { const col = document.createElement('div'); col.className = 'lcol'; col.appendChild(makeM2Row(li)); col.appendChild(w); l.appendChild(col); } else l.appendChild(w);
       const mk = document.createElement('span'); mk.className = 'mk';
       mk.innerHTML = '<button class="ok" aria-label="這句我唱對了">✓</button><button class="no" aria-label="這句我唱錯了">✗</button>';
       mk.onclick = ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (b) setMk(li, b.classList.contains('ok') ? 1 : -1); };
@@ -573,7 +573,7 @@ function buildM2(){
   M2 = {}; m2All = [];
   const plan = M2PLAN[opt.song]; if (!plan) return;
   const rows = parseM2(M2TXT); if (!rows.some(Boolean)) return;
-  const dict = {}; S.chars.forEach(c => { if (c[1] && /^[一-鿿]/.test(c[0]) && !dict[c[0]]) dict[c[0]] = c[1]; });
+  const dict = {'度':'ㄉㄨˋ'}; S.chars.forEach(c => { if (c[1] && /^[一-鿿]/.test(c[0]) && !dict[c[0]]) dict[c[0]] = c[1]; });
   let p = 0;
   plan.forEach(pl => {
     const sec = S.sections.find(x => x.name === pl.sec);
